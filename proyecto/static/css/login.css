@@ -1,0 +1,175 @@
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(
+        135deg,
+        #F7F2EC 0%,
+        #EFE6DB 100%
+    );
+}
+
+
+.contenedor-login{
+    width:1100px;
+    min-height:670px;
+    background:white;
+    display:grid;
+    grid-template-columns:45% 55%;
+    overflow:hidden;
+    border-radius:28px;
+    box-shadow:0px 18px 45px rgba(0,0,0,.08);
+}
+
+
+.panel-imagen{
+    background:#5B1623;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:0;
+    position:relative;
+    overflow:hidden;
+}
+
+.panel-imagen img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+}
+
+.panel-formulario{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#FCFAF8;
+}
+
+.logo-login{
+    display:block;
+    margin:0 auto 28px auto;
+    width:120px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.logo-login:hover{
+    opacity:.85;
+    transform:scale(1.04);
+}
+
+
+
+.caja-login{
+    width:420px;
+}
+
+
+.caja-login h1{
+    font-size:38px;
+    color:#5B1623;
+    margin-bottom:12px;
+}
+
+
+.caja-login p{
+    color:#8A817C;
+    margin-bottom:40px;
+    font-size:16px;
+}
+
+
+.campo{
+    margin-bottom:24px;
+}
+
+
+.campo label{
+    display:block;
+    margin-bottom:8px;
+    color:#433734;
+    font-weight:600;
+}
+
+
+.campo input{
+    background:white;
+    border:1px solid #DDD2C8;
+    border-radius:14px;
+    padding:15px 18px;
+    font-size:15px;
+    transition:.30s;
+    width:100%;
+}
+
+
+.campo input:focus{
+    border-color:#5B1623;
+    box-shadow:0px 0px 10px rgba(91,22,35,.18);
+    outline:none;
+}
+
+
+.caja-login button{
+    width:100%;
+    padding:16px;
+    background:#5B1623;
+    color:white;
+    border:none;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:bold;
+    letter-spacing:.5px;
+    transition:.30s;
+    cursor:pointer;
+}
+
+
+.caja-login button:hover{
+    background:#731A2B;
+    transform:translateY(-2px);
+}
+
+
+.caja-login button:active{
+    transform:scale(.98);
+}
+
+
+.error{
+    background:#FFE5E5;
+    color:#A12525;
+    padding:14px;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+
+@media(max-width:980px){
+    .contenedor-login{
+        width:95%;
+        grid-template-columns:1fr;
+    }
+    .panel-imagen{
+        display:none;
+    }
+    .panel-formulario{
+        padding:60px 40px;
+    }
+    .caja-login{
+        width:100%;
+    }
+}
+
+@media(max-width:550px){
+    .caja-login h1{
+        font-size:30px;
+    }
+    .caja-login p{
+        font-size:14px;
+    }
+}

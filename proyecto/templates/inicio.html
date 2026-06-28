@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | La Maison du Gateau</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/inicio.css') }}">
+</head>
+<body>
+
+    <header class="barra-superior">
+        <div class="logo">
+            <a href="{{ url_for('inicio') }}">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo La Maison du Gateau">
+            </a>
+        </div>
+        <nav>
+            <a href="{{ url_for('inicio') }}">Inicio</a>
+            <a href="{{ url_for('agregar') }}">Agregar</a>
+            <a href="{{ url_for('buscar') }}">Buscar</a>
+            <a href="{{ url_for('reporte') }}">Reporte</a>
+            <a href="#" class="btn-logout" onclick="abrirModalLogout(); return false;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <!-- Modal cerrar sesión -->
+    <div class="modal-overlay" id="modalLogout">
+        <div class="modal-caja">
+            <h3>¿Cerrar sesión?</h3>
+            <p>¿Está seguro/a de que desea salir del sistema?</p>
+            <div class="modal-botones">
+                <button class="btn-modal-cancelar" onclick="cerrarModalLogout()">Cancelar</button>
+                <a href="{{ url_for('login') }}" class="btn-modal-salir">Sí, salir</a>
+            </div>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="flash-messages">
+        {% for msg in messages %}
+        <div class="flash-msg flash-success">{{ msg }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <main class="contenido">
+
+        <section class="titulo">
+            <h1>Lista de contactos</h1>
+            <div class="linea"></div>
+        </section>
+
+        <section class="acciones">
+            <a href="{{ url_for('buscar') }}" class="btn-secundario">Buscar contacto</a>
+            <a href="{{ url_for('inicio') }}{% if ordenar != 'az' %}?ordenar=az{% endif %}" class="btn-secundario">
+                {% if ordenar == 'az' %}✓ Ordenado A-Z{% else %}Ordenar A-Z{% endif %}
+            </a>
+            <a href="{{ url_for('agregar') }}" class="btn-principal">+ Agregar contacto</a>
+        </section>
+
+        <section class="contenedor-contactos">
+            {% for c in contactos %}
+            <article class="tarjeta">
+
+                <!-- Header gris con avatar y nombre -->
+                <div class="tarjeta-header">
+                    <img src="https://ui-avatars.com/api/?name={{ c.nombre }}+{{ c.apellido }}&background=5B1623&color=fff&size=130"
+                         alt="{{ c.nombre }}">
+                    <h3>{{ c.nombre }} {{ c.apellido }}</h3>
+                </div>
+
+                <!-- Body con categoría, favorito y botón -->
+                <div class="tarjeta-body">
+                    <span class="categoria">{{ c.categoria }}</span>
+                    {% if c.favorito == 'Sí' %}
+                    <span class="badge-favorito">⭐ Favorito</span>
+                    {% endif %}
+                    <a href="{{ url_for('detalle', fila=c.fila) }}" class="btn-ver">Ver más</a>
+                </div>
+
+            </article>
+            {% else %}
+            <p style="text-align:center;color:#777;grid-column:1/-1;padding:60px;">
+                No hay contactos registrados aún.
+                <a href="{{ url_for('agregar') }}" style="color:#5B1623;font-weight:700;">¡Agrega el primero!</a>
+            </p>
+            {% endfor %}
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>© 2026 La Maison du Gateau · Agenda de Contactos</p>
+    </footer>
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+<script>
+function abrirModalLogout(){
+    document.getElementById('modalLogout').classList.add('activo');
+}
+function cerrarModalLogout(){
+    document.getElementById('modalLogout').classList.remove('activo');
+}
+document.getElementById('modalLogout').addEventListener('click', function(e){
+    if(e.target === this) cerrarModalLogout();
+});
+</script>
+</body>
+</html>

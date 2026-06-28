@@ -1,0 +1,425 @@
+.contenido{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:50px auto;
+
+}
+
+
+.titulo{
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+
+.titulo h1{
+
+    font-size:42px;
+
+    color:#5B1623;
+
+}
+
+
+.linea{
+
+    width:120px;
+
+    height:5px;
+
+    background:#C8A15A;
+
+    margin:18px auto;
+
+    border-radius:50px;
+
+}
+
+
+.titulo p{
+
+    color:#777;
+
+    font-size:17px;
+
+}
+
+
+.contenedor-busqueda{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+
+    border:1px solid #EFE6DB;
+
+    margin-bottom:40px;
+
+}
+
+
+.barra-busqueda{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+
+.barra-busqueda input{
+
+    flex:1;
+
+    padding:15px 20px;
+
+    border:1px solid #DDD2C8;
+
+    border-radius:12px;
+
+    background:#FAF7F4;
+
+    font-size:16px;
+
+    outline:none;
+
+    transition:.30s;
+
+}
+
+
+.barra-busqueda input:focus{
+
+    background:white;
+
+    border-color:#5B1623;
+
+    box-shadow:0 0 10px rgba(91,22,35,.15);
+
+}
+
+
+.barra-busqueda button{
+
+    background:#5B1623;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 35px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    transition:.30s;
+
+}
+
+
+.barra-busqueda button:hover{
+
+    background:#731A2B;
+
+}
+
+.resultados h2{
+
+    color:#5B1623;
+
+    margin-bottom:20px;
+
+    font-size:28px;
+
+}
+
+.contacto{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    background:white;
+
+    padding:20px 25px;
+
+    border-radius:18px;
+
+    margin-bottom:18px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    border:1px solid #EFE6DB;
+
+    transition:.30s;
+
+}
+
+
+.contacto:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.12);
+
+}
+
+
+.foto{
+
+    margin-right:20px;
+
+}
+
+
+.foto img{
+
+    width:85px;
+
+    height:85px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    background:#F5F5F5;
+
+    border:4px solid #EFE6DB;
+
+}
+
+
+.datos{
+
+    flex:1;
+
+}
+
+
+.datos h3{
+
+    color:#5B1623;
+
+    font-size:22px;
+
+    margin-bottom:8px;
+
+}
+
+
+.datos p{
+
+    color:#777;
+
+    font-size:16px;
+
+}
+
+
+.btn-ver{
+
+    background:#5B1623;
+
+    color:white;
+
+    padding:12px 28px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    transition:.30s;
+
+}
+
+
+.btn-ver:hover{
+
+    background:#731A2B;
+
+}
+
+
+
+.sin-resultados{
+
+    background:white;
+
+    padding:45px;
+
+    text-align:center;
+
+    border-radius:20px;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+
+    border:1px solid #EFE6DB;
+
+}
+
+
+.sin-resultados h3{
+
+    color:#5B1623;
+
+    margin-bottom:15px;
+
+}
+
+
+.sin-resultados p{
+
+    color:#777;
+
+}
+
+
+.pie{
+
+    margin-top:60px;
+
+    background:#5B1623;
+
+    color:white;
+
+    text-align:center;
+
+    padding:25px;
+
+    border-top:4px solid #C8A15A;
+
+}
+
+
+
+.contacto{
+
+    animation:entrada .5s ease;
+
+}
+
+
+@keyframes entrada{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@media(max-width:900px){
+
+    .barra-busqueda{
+
+        flex-direction:column;
+
+    }
+
+    .barra-busqueda button{
+
+        width:100%;
+
+    }
+
+    .contacto{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        gap:20px;
+
+    }
+
+    .foto{
+
+        margin-right:0;
+
+    }
+
+    .btn-ver{
+
+        width:220px;
+
+        text-align:center;
+
+    }
+
+}
+
+
+@media(max-width:600px){
+
+    .contenido{
+
+        width:95%;
+
+    }
+
+    .titulo h1{
+
+        font-size:32px;
+
+    }
+
+    .contenedor-busqueda{
+
+        padding:20px;
+
+    }
+
+    .contacto{
+
+        padding:18px;
+
+    }
+
+    .foto img{
+
+        width:70px;
+
+        height:70px;
+
+    }
+
+    .datos h3{
+
+        font-size:20px;
+
+    }
+
+}
+/* favorito en resultados de búsqueda */
+.badge-fav{
+    font-size:14px;
+    margin-left:6px;
+}

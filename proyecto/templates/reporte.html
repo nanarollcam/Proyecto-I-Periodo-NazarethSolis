@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte | La Maison du Gateau</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reporte.css') }}">
+</head>
+<body>
+
+    <!-- navegación -->
+    <header class="barra-superior">
+        <div class="logo">
+            <a href="{{ url_for('inicio') }}">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo La Maison du Gateau">
+            </a>
+        </div>
+        <nav>
+            <a href="{{ url_for('inicio') }}">Inicio</a>
+            <a href="{{ url_for('agregar') }}">Agregar</a>
+            <a href="{{ url_for('buscar') }}">Buscar</a>
+            <a href="{{ url_for('reporte') }}">Reporte</a>
+            <a href="#" class="btn-logout" onclick="abrirModalLogout(); return false;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <!-- para cerrar sesión -->
+    <div class="modal-overlay" id="modalLogout">
+        <div class="modal-caja">
+            <h3>¿Cerrar sesión?</h3>
+            <p>¿Está seguro/a de que desea salir del sistema?</p>
+            <div class="modal-botones">
+                <button class="btn-modal-cancelar" onclick="cerrarModalLogout()">Cancelar</button>
+                <a href="{{ url_for('login') }}" class="btn-modal-salir">Sí, salir</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="contenido">
+
+        <!-- Título de la sección -->
+        <section class="titulo">
+            <h1>Reporte general</h1>
+            <div class="linea"></div>
+            <p>Resumen estadístico de los contactos registrados.</p>
+        </section>
+
+        <!-- Tarjetas con los números importantes -->
+        <section class="estadisticas">
+            <div class="card">
+                <h2>{{ total }}</h2>
+                <p>Total de contactos</p>
+            </div>
+            <div class="card">
+                <h2>{{ favoritos }}</h2>
+                <p>Contactos favoritos</p>
+            </div>
+            <div class="card">
+                <h2>{{ total - favoritos }}</h2>
+                <p>Contactos normales</p>
+            </div>
+            <div class="card">
+                <h2>{{ por_categoria | length }}</h2>
+                <p>Categorías distintas</p>
+            </div>
+        </section>
+
+        <!-- Tabla de contactos por categoría -->
+        <section class="tabla-contenedor" style="margin-bottom:30px;">
+            <h2 style="color:#5B1623;margin-bottom:20px;">Contactos por categoría</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Categoría</th>
+                        <th>Cantidad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cat, cantidad in por_categoria.items() %}
+                    <tr>
+                        <td>{{ cat }}</td>
+                        <td>{{ cantidad }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Tabla completa con todos los contactos -->
+        <section class="tabla-contenedor">
+            <h2 style="color:#5B1623;margin-bottom:20px;">Todos los contactos</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre completo</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
+                        <th>Categoría</th>
+                        <th>Favorito</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in contactos %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ c.nombre }} {{ c.apellido }}</td>
+                        <td>{{ c.telefono }}</td>
+                        <td>{{ c.correo }}</td>
+                        <td>{{ c.categoria }}</td>
+                        <td>{{ ' Sí' if c.favorito == 'Sí' else 'No' }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6">No hay contactos registrados.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Botón para regresar al inicio -->
+        <section class="acciones">
+            <a href="{{ url_for('inicio') }}" class="btn-secundario">Volver al inicio</a>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>© 2026 La Maison du Gateau | Agenda de Contactos</p>
+    </footer>
+
+<script>
+function abrirModalLogout(){
+    document.getElementById('modalLogout').classList.add('activo');
+}
+function cerrarModalLogout(){
+    document.getElementById('modalLogout').classList.remove('activo');
+}
+document.getElementById('modalLogout').addEventListener('click', function(e){
+    if(e.target === this) cerrarModalLogout();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar contacto | La Maison du Gateau</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/agregar.css') }}">
+</head>
+<body>
+
+    <!-- navegación -->
+    <header class="barra-superior">
+        <div class="logo">
+            <a href="{{ url_for('inicio') }}">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo La Maison du Gateau">
+            </a>
+        </div>
+        <nav>
+            <a href="{{ url_for('inicio') }}">Inicio</a>
+            <a href="{{ url_for('agregar') }}">Agregar</a>
+            <a href="{{ url_for('buscar') }}">Buscar</a>
+            <a href="{{ url_for('reporte') }}">Reporte</a>
+            <a href="#" class="btn-logout" onclick="abrirModalLogout(); return false;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <!-- confirmación para cerrar sesión -->
+    <div class="modal-overlay" id="modalLogout">
+        <div class="modal-caja">
+            <h3>¿Cerrar sesión?</h3>
+            <p>¿Está seguro/a de que desea salir del sistema?</p>
+            <div class="modal-botones">
+                <button class="btn-modal-cancelar" onclick="cerrarModalLogout()">Cancelar</button>
+                <a href="{{ url_for('login') }}" class="btn-modal-salir">Sí, salir</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="contenido">
+
+        <!-- Título de la página -->
+        <section class="titulo">
+            <h1>Agregar contacto</h1>
+            <div class="linea"></div>
+            <p>Complete la siguiente información para registrar un nuevo contacto.</p>
+        </section>
+
+        <!-- Formulario para agregar contacto nuevo -->
+        <section class="contenedor-formulario">
+            <form action="{{ url_for('guardar') }}" method="POST">
+
+                <!--  Nombre y Apellido -->
+                <div class="fila">
+                    <div class="campo">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="campo">
+                        <label for="apellido">Apellido</label>
+                        <input type="text" id="apellido" name="apellido" required>
+                    </div>
+                </div>
+
+                <!-- Teléfono y Correo -->
+                <div class="fila">
+                    <div class="campo">
+                        <label for="telefono">Teléfono (8 dígitos)</label>
+                        <input type="text" id="telefono" name="telefono" maxlength="8" required>
+                    </div>
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" required>
+                    </div>
+                </div>
+
+                <!-- Campo de dirección -->
+                <div class="campo">
+                    <label for="direccion">Dirección</label>
+                    <textarea id="direccion" name="direccion" rows="4"></textarea>
+                </div>
+
+                <!-- Categoría -->
+                <div class="campo">
+                    <label for="categoria">Categoría</label>
+                    <select id="categoria" name="categoria" required>
+                        <option value="">Seleccione una categoría</option>
+                        <option value="Familia">Familia</option>
+                        <option value="Amigo">Amigo</option>
+                        <option value="Trabajo">Trabajo</option>
+                        <option value="Cliente">Cliente</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <!-- Favorito  -->
+                <div class="campo favorito">
+                    <label>Favorito</label>
+                    <div class="contenedor-check">
+                        <input type="checkbox" id="favorito" name="favorito">
+                        <label for="favorito"> Marcar como favorito</label>
+                    </div>
+                    <small class="hint-favorito">Los contactos favoritos se destacan con una estrella en el listado.</small>
+                </div>
+
+                <!-- Botones -->
+                <div class="botones-formulario">
+                    <a href="{{ url_for('inicio') }}" class="btn-cancelar">Cancelar</a>
+                    <button type="submit" class="btn-guardar">Guardar contacto</button>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>© 2026 La Maison du Gateau | Agenda de Contactos</p>
+    </footer>
+
+<script src="{{ url_for('static', filename='js/agregar.js') }}"></script>
+<script>
+function abrirModalLogout(){
+    document.getElementById('modalLogout').classList.add('activo');
+}
+function cerrarModalLogout(){
+    document.getElementById('modalLogout').classList.remove('activo');
+}
+document.getElementById('modalLogout').addEventListener('click', function(e){
+    if(e.target === this) cerrarModalLogout();
+});
+</script>
+</body>
+</html>

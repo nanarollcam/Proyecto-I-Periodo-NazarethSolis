@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar contacto | La Maison du Gateau</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/buscar.css') }}">
+</head>
+<body>
+
+    <!-- navegación -->
+    <header class="barra-superior">
+        <div class="logo">
+            <a href="{{ url_for('inicio') }}">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo La Maison du Gateau">
+            </a>
+        </div>
+        <nav>
+            <a href="{{ url_for('inicio') }}">Inicio</a>
+            <a href="{{ url_for('agregar') }}">Agregar</a>
+            <a href="{{ url_for('buscar') }}">Buscar</a>
+            <a href="{{ url_for('reporte') }}">Reporte</a>
+            <a href="#" class="btn-logout" onclick="abrirModalLogout(); return false;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <!--confirmación para cerrar sesión -->
+    <div class="modal-overlay" id="modalLogout">
+        <div class="modal-caja">
+            <h3>¿Cerrar sesión?</h3>
+            <p>¿Está seguro/a de que desea salir del sistema?</p>
+            <div class="modal-botones">
+                <button class="btn-modal-cancelar" onclick="cerrarModalLogout()">Cancelar</button>
+                <a href="{{ url_for('login') }}" class="btn-modal-salir">Sí, salir</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="contenido">
+
+        <!-- Título  -->
+        <section class="titulo">
+            <h1>Buscar contacto</h1>
+            <div class="linea"></div>
+            <p>Encuentre rápidamente un contacto registrado.</p>
+        </section>
+
+        <!-- Formulario de búsqueda -->
+        <section class="contenedor-busqueda">
+            <form action="{{ url_for('buscar') }}" method="POST">
+                <div class="barra-busqueda">
+                    <input type="text" name="buscar"
+                           placeholder="Ingrese el nombre del contacto..."
+                           value="{{ termino }}">
+                    <button type="submit">Buscar</button>
+                    {% if termino %}
+                    <a href="{{ url_for('buscar') }}" class="btn-ver" style="padding:15px 20px;">✕ Limpiar</a>
+                    {% endif %}
+                </div>
+            </form>
+        </section>
+
+        <!-- Sección de resultados -->
+        <section class="resultados">
+            <h2>Resultados{% if termino %} para "{{ termino }}"{% endif %}</h2>
+
+            {% if termino and resultados %}
+                {% for c in resultados %}
+                <div class="contacto">
+                    <div class="foto">
+                        <img src="https://ui-avatars.com/api/?name={{ c.nombre }}+{{ c.apellido }}&background=5B1623&color=fff&size=85" alt="{{ c.nombre }}">
+                    </div>
+                    <div class="datos">
+                        <h3>
+                            {{ c.nombre }} {{ c.apellido }}
+                            {% if c.favorito == 'Sí' %}<span class="badge-fav">⭐</span>{% endif %}
+                        </h3>
+                        <p>{{ c.categoria }} · {{ c.telefono }} · {{ c.correo }}</p>
+                    </div>
+                    <a href="{{ url_for('detalle', fila=c.fila) }}" class="btn-ver">Ver más</a>
+                </div>
+                {% endfor %}
+
+            {% elif termino and not resultados %}
+                <div class="sin-resultados">
+                    <h3>No se encontraron contactos.</h3>
+                    <p>Intente con otro nombre.</p>
+                </div>
+
+            {% else %}
+                <div class="sin-resultados">
+                    <h3>Ingrese un nombre para buscar.</h3>
+                    <p>Use el campo de arriba para encontrar un contacto.</p>
+                </div>
+            {% endif %}
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>© 2026 La Maison du Gateau | Agenda de Contactos</p>
+    </footer>
+
+<script>
+function abrirModalLogout(){
+    document.getElementById('modalLogout').classList.add('activo');
+}
+function cerrarModalLogout(){
+    document.getElementById('modalLogout').classList.remove('activo');
+}
+document.getElementById('modalLogout').addEventListener('click', function(e){
+    if(e.target === this) cerrarModalLogout();
+});
+</script>
+</body>
+</html>

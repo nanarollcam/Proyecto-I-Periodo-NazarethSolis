@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de sesión | La Maison du Gateau</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+    <!-- Contenedor principal dividido en dos -->
+    <main class="contenedor-login">
+
+        <!-- Panel izquierdo imagen decorativa que cubre todo el panel -->
+        <section class="panel-imagen">
+            <img src="{{ url_for('static', filename='img/login_imagen.png') }}" alt="La Maison du Gateau">
+        </section>
+
+        <!-- Panel derecho formulario de inicio de sesión -->
+        <section class="panel-formulario">
+
+            <div class="caja-login">
+
+                <!-- Logo como botón de navegación  -->
+                <a href="{{ url_for('login') }}">
+                    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo La Maison du Gateau" class="logo-login">
+                </a>
+
+                <h1>Inicio de sesión</h1>
+                <p>Bienvenido nuevamente.</p>
+
+                <!-- Mensajes de error que manda Flask cuando el login falla -->
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for msg in messages %}
+                    <div class="error">{{ msg }}</div>
+                    {% endfor %}
+                {% endif %}
+                {% endwith %}
+
+                <!-- Formulario envía los datos al servidor -->
+                <form action="/login" method="POST">
+
+                    <div class="campo">
+                        <label>Nombre de usuario</label>
+                        <input
+                            type="text"
+                            name="usuario"
+                            placeholder="Ingrese su usuario"
+                            required>
+                    </div>
+
+                    <div class="campo">
+                        <label>Contraseña</label>
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Ingrese su contraseña"
+                            required>
+                    </div>
+
+                    <button type="submit">
+                        Iniciar sesión
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<!-- JavaScript para validar que los campos no estén vacíos -->
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+
+</body>
+</html>
